@@ -4,12 +4,17 @@ pipeline {
     environment {
         DOCKER_IMAGE = "flask-cicd-app"
         DOCKER_TAG = "${BUILD_NUMBER}"
+
+
+        DOCKER_REGISTRY = "docker.io"
+        DOCKER_CREDENTIALS_ID = "dockerhub-credentials"
     }
 
     stages {
         stage('Checkout') {
             steps {
                 checkout scm
+                echo "Code checked out successfully"
             }
         }
 
@@ -34,27 +39,70 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh '''
-                    docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} .
-                    docker tag ${DOCKER_IMAGE}:${DOCKER_TAG} ${DOCKER_IMAGE}:latest
-                '''
+                script {
+                    echo "Building Docker image: ${DOCKER_IMAGE}:${DOCKER_TAG}"
+                    sh "docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} ."
+                    sh "docker tag ${DOCKER_IMAGE}:${DOCKER_TAG} ${DOCKER_IMAGE}:latest"
+                    echo "Docker image built successfully"
+                }
             }
         }
 
         stage('Push to Registry') {
+            when {
+                branch 'main'
+             }
             steps {
-                sh 'docker push ${DOCKER_IMAGE}:${DOCKER_TAG}'
-                echo 'Pushing to Docker registry'
+                script {
+                    withCredentials([usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    )]) {
+                        sh '''
+                            echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
+                            docker push ${DOCKER_IMAGE}:${DOCKER_TAG}
+                            docker push ${DOCKER_IMAGE}:latest
+                            docker logout
+                        '''
+                    }
+                    echo 'Docker images pushed successfully!'
+                }
             }
         }
 
         stage('Deploy') {
             steps {
-                sh '''
-                    docker stop flask-app || true
-                    docker rm flask-app || true
-                    docker run -d -p 5000:5000 --name flask-app ${DOCKER_IMAGE}:latest
-                '''
+                script {
+                    echo "Deploying Flask app..."
+                    sh '''
+                        docker stop flask-app || true
+                        docker rm flask-app || true
+
+                        docker run -d \
+                            -p 5000:5000 \
+                            --name flask-app \
+                            --restart unless-stopped \
+                            ${DOCKER_IMAGE}:latest
+
+                        sleep 5
+
+                        docker ps | grep flask-app
+                    '''
+                    echo "Deployment complete! App running at http://localhost:5000"
+                }
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                script {
+                    sh '''
+                        echo "Testing app health..."
+                        curl -f http://localhost:5000/health || exit 1
+                        echo "App is healthy!"
+                    '''
+                }
             }
         }
     }
@@ -62,12 +110,14 @@ pipeline {
     post {
         always {
             sh 'docker system prune -f || true'
+            echo "Pipeline completed"
         }
         success {
-            echo 'Pipeline succeeded!'
+            echo '✅ Pipeline succeeded! App deployed at http://localhost:5000'
         }
         failure {
-            echo 'Pipeline failed!'
+            echo '❌ Pipeline failed! Check logs above for errors'
+            sh 'docker stop flask-app || true'
         }
     }
 }
