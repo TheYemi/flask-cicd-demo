@@ -99,7 +99,7 @@ pipeline {
                 script {
                     sh '''
                         echo "Testing app health..."
-                        curl -f http://host.docker.internal:5000/health || exit 1
+                        curl -f http://localhost:5000 || exit 1
                         echo "App is healthy!"
                     '''
                 }
