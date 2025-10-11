@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_IMAGE = "flask-cicd-app"
+        DOCKER_IMAGE = "theyemiii/flask-cicd-app"
         DOCKER_TAG = "${BUILD_NUMBER}"
 
 
