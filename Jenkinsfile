@@ -49,9 +49,6 @@ pipeline {
         }
 
         stage('Push to Registry') {
-            when {
-                branch 'main'
-             }
             steps {
                 script {
                     withCredentials([usernamePassword(
@@ -113,7 +110,7 @@ pipeline {
             echo "Pipeline completed"
         }
         success {
-            echo '✅ Pipeline succeeded! App deployed at http://localhost:5000'
+            echo 'Pipeline succeeded! App deployed at http://localhost:5000'
         }
         failure {
             echo '❌ Pipeline failed! Check logs above for errors'
