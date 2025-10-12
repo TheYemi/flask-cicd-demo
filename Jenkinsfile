@@ -84,7 +84,11 @@ pipeline {
 
                         sleep 5
 
-                        docker ps | grep flask-app
+                        echo "Container status:"
+                        docker ps -a | grep flask-app
+
+                        echo "Container logs:"
+                        docker logs flask-app
                     '''
                     echo "Deployment complete! App running at http://localhost:5000"
                 }
