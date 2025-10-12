@@ -94,6 +94,15 @@ pipeline {
                 }
             }
         }
+        stage('Verify Deployment') {
+            steps {
+                sh '''
+                    echo "Checking if container is running..."
+                    docker ps | grep flask-app
+                    echo "Container is up!"
+                '''
+            }
+        }
     }
 
     post {
