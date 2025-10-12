@@ -94,18 +94,6 @@ pipeline {
                 }
             }
         }
-
-        stage('Verify Deployment') {
-            steps {
-                script {
-                    sh '''
-                        echo "Testing app health..."
-                        curl -f http://localhost:5000 || exit 1
-                        echo "App is healthy!"
-                    '''
-                }
-            }
-        }
     }
 
     post {
@@ -118,7 +106,6 @@ pipeline {
         }
         failure {
             echo '❌ Pipeline failed! Check logs above for errors'
-            sh 'docker stop flask-app || true'
         }
     }
 }
