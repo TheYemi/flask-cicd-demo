@@ -33,15 +33,6 @@ pipeline {
                 echo "scanning for secrets and credentials..."
                 script {
                     sh '''
-                        # installing trufflehog 
-                        if ! command -v trufflehog &> /dev/null; then
-                            echo "Installing trufflehog..."
-                            wget -q https://github.com/trufflesecurity/trufflehog/releases/download/v3.63.2/trufflehog_3.63.2_linux_amd64.tar.gz
-                            tar -xzf trufflehog_3.63.2_linux_amd64.tar.gz
-                            chmod +x trufflehog
-                            mv trufflehog /usr/local/bin/ || cp trufflehog /usr/local/bin/
-                        fi
-                        
                         # scanning for secrets
                         echo "Scanning repository for exposed secrets..."
                         trufflehog filesystem . --json --no-update > trufflehog-report.json || true
