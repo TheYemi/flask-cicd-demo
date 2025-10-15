@@ -39,7 +39,7 @@ pipeline {
                             wget -q https://github.com/trufflesecurity/trufflehog/releases/download/v3.63.2/trufflehog_3.63.2_linux_amd64.tar.gz
                             tar -xzf trufflehog_3.63.2_linux_amd64.tar.gz
                             chmod +x trufflehog
-                            sudo mv trufflehog /usr/local/bin/ || mv trufflehog ~/bin/
+                            mv trufflehog /usr/local/bin/
                         fi
                         
                         # scanning for secrets
@@ -174,10 +174,10 @@ pipeline {
                     sh '''
                         if ! command -v trivy &> /dev/null; then
                             echo "Installing Trivy..."
-                            wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | sudo apt-key add -
-                            echo "deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/trivy.list
-                            sudo apt-get update
-                            sudo apt-get install trivy -y
+                            wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | apt-key add -
+                            echo "deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | tee -a /etc/apt/sources.list.d/trivy.list
+                            apt-get update
+                            apt-get install trivy -y
                         fi
                         
                         echo "Scanning ${DOCKER_IMAGE}:${DOCKER_TAG}..."
