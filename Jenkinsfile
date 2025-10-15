@@ -35,7 +35,7 @@ pipeline {
                     sh '''
                         # scanning for secrets
                         echo "Scanning repository for exposed secrets..."
-                        trufflehog filesystem . --json --no-update > trufflehog-report.json || true
+                        trufflehog filesystem $(pwd) --exclude-paths /usr/local/bin --json --no-update > trufflehog-report.json || true
                         
                         # checking if any secrets were found
                         if [ -s trufflehog-report.json ] && [ "$(cat trufflehog-report.json)" != "" ]; then
