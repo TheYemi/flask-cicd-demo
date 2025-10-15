@@ -231,6 +231,9 @@ pipeline {
                 echo "verifying app deployment..."
                 sh '''
                     docker ps | grep flask-app
+
+                    echo "waiting for a minute for container to stabilize..."
+                    sleep 60
                     
                     echo "Running health check..."
                     for i in {1..5}; do
