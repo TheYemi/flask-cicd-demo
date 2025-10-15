@@ -270,9 +270,6 @@ Git Commit: $(git rev-parse --short HEAD)
 Git Author: ${GIT_AUTHOR}
 Commit Message: ${GIT_COMMIT_MSG}
 
---- SECRET SCANNING ---
-Tool: TruffleHog
-Status: $([ -s trufflehog-report.json ] && echo "secrets Found" || echo "clean")
 
 --- DEPENDENCY SCANNING ---
 Tool: Safety
