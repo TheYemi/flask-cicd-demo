@@ -234,10 +234,14 @@ pipeline {
 
                     echo "waiting for a minute for container to stabilize..."
                     sleep 60
+
+                    echo "finding flask-app container IP..."
+                    APP_IP=$(docker inspect -f '{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' flask-app)
+                    echo "Container IP: $APP_IP"
                     
-                    echo "Running health check..."
+                    echo "running health check..."
                     for i in {1..5}; do
-                        if curl -f http://localhost:5000/health; then
+                        if curl -f http://$APP_IP:5000/health; then
                             echo "health check passed!"
                             break
                         else
@@ -247,7 +251,7 @@ pipeline {
                     done
                     
                     echo "testing endpoint..."
-                    curl -s http://localhost:5000/ | python3 -m json.tool
+                    curl -s http://$APP_IP:5000/ | python3 -m json.tool
                 '''
             }
         }
