@@ -353,8 +353,7 @@ EOF
         failure {
             echo 'pipeline FAILED!'
             echo 'check logs above for errors'
-            echo "build #${BUILD_NUMBER} failed"
-            "
+            echo "build #${BUILD_NUMBER} failed"     
         }
         
         unstable {
