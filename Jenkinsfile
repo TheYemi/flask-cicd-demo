@@ -141,14 +141,6 @@ pipeline {
                 echo "scanning Docker image for vulnerabilities with Trivy..."
                 script {
                     sh '''
-                        if ! command -v trivy &> /dev/null; then
-                            echo "Installing Trivy..."
-                            wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | apt-key add -
-                            echo "deb https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | tee -a /etc/apt/sources.list.d/trivy.list
-                            apt-get update
-                            apt-get install trivy -y
-                        fi
-                        
                         echo "Scanning ${DOCKER_IMAGE}:${DOCKER_TAG}..."
                         trivy image --severity HIGH,CRITICAL --format json --output trivy-report.json ${DOCKER_IMAGE}:${DOCKER_TAG}
                         trivy image --severity HIGH,CRITICAL ${DOCKER_IMAGE}:${DOCKER_TAG}
