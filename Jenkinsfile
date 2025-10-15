@@ -39,7 +39,7 @@ pipeline {
                             wget -q https://github.com/trufflesecurity/trufflehog/releases/download/v3.63.2/trufflehog_3.63.2_linux_amd64.tar.gz
                             tar -xzf trufflehog_3.63.2_linux_amd64.tar.gz
                             chmod +x trufflehog
-                            mv trufflehog /usr/local/bin/
+                            mv trufflehog /usr/local/bin/ || cp trufflehog /usr/local/bin/
                         fi
                         
                         # scanning for secrets
