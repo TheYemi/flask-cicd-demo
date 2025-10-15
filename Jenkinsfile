@@ -28,6 +28,12 @@ pipeline {
             }
         }
         
+        stage('Debug PATH') {
+            steps {
+                sh 'echo $PATH && ls -l /usr/local/bin | grep trufflehog || true'
+            }
+        }
+        
         stage('Secret Scanning') {
             steps {
                 echo "scanning for secrets and credentials..."
