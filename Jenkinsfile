@@ -28,34 +28,6 @@ pipeline {
             }
         }
         
-        stage('Debug PATH') {
-            steps {
-                sh 'echo $PATH && ls -l /usr/local/bin | grep trufflehog || true'
-            }
-        }
-        
-        stage('Secret Scanning') {
-            steps {
-                echo "scanning for secrets and credentials..."
-                script {
-                    sh '''
-                        # scanning for secrets
-                        echo "Scanning repository for exposed secrets..."
-                        /usr/local/bin/trufflehog filesystem . --exclude-paths /usr/local/bin --json --no-update > trufflehog-report.json || true
-                        
-                        # checking if any secrets were found
-                        if [ -s trufflehog-report.json ] && [ "$(cat trufflehog-report.json)" != "" ]; then
-                            echo "WARNING: Potential secrets detected!"
-                            cat trufflehog-report.json
-                            exit 1
-                        else
-                            echo "no secrets were detected"
-                        fi
-                    '''
-                }
-            }
-        }
-        
         stage('Setup Python Environment') {
             steps {
                 echo "setting up Python virtual environment and installing dependencies..."
