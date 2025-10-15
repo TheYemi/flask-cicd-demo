@@ -34,6 +34,14 @@ def get_visits():
         "total_count": len(visits)
     })
 
+@app.route('/info')
+def info():
+    return jsonify({
+        "app_name": "Multi-Container Flask",
+        "version": "2.0.0",
+        "description": "A Flask application with CI/CD pipeline"
+    }), 200
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
