@@ -12,7 +12,7 @@ pipeline {
         
         COVERAGE_THRESHOLD = "80"
         
-        SLACK_CHANNEL = "#cicd-alerts"
+        PATH = "/var/jenkins_home/bin:$PATH"
     }
     
     stages {
