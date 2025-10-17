@@ -31,10 +31,14 @@ pipeline {
             steps {
                 echo "setting up Python virtual environment and installing dependencies..."
                 sh '''
+                    if [ -d "venv" ]; then
+                        rm -rf venv
+                    fi
+
                     python3 -m venv venv
                     . venv/bin/activate
                     pip install --upgrade pip
-                    pip install -r requirements.txt --upgrade
+                    pip install -r requirements.txt 
                     pip install safety bandit pylint pytest-cov
                 '''
             }
