@@ -34,8 +34,7 @@ pipeline {
                     python3 -m venv venv
                     . venv/bin/activate
                     pip install --upgrade pip
-                    pip install -r requirements.txt
-                    # install additional dev dependencies for security and quality checks
+                    pip install -r requirements.txt --upgrade
                     pip install safety bandit pylint pytest-cov
                 '''
             }
