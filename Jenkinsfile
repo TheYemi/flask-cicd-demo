@@ -76,8 +76,8 @@ pipeline {
                     . venv/bin/activate
                     
                     echo "running Bandit security scan..."
-                    bandit -r . -x "venv,tests" -f json 2>&1 > bandit-report.json || true
-                    bandit -r . -x "venv,tests" -f txt -q || true
+                    bandit -r . -x ./venv,./tests -f json > bandit-report.json 2>&1 || true
+                    bandit -r . -x ./venv,./tests -f txt -q || true
                     
                     if [ -f bandit-report.json ]; then
                         HIGH_ISSUES=$(cat bandit-report.json | python3 -c "import sys, json; data=json.load(sys.stdin); print(len([x for x in data.get('results', []) if x.get('issue_severity') == 'HIGH']))")
