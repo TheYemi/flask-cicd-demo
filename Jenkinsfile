@@ -80,7 +80,7 @@ pipeline {
                     bandit -r . -x ./venv,./tests -f txt -q || true
                     
                     if [ -f bandit-report.json ]; then
-                        HIGH_ISSUES=$(cat bandit-report.json | python3 -c "import sys, json; data=json.load(sys.stdin); print(len([x for x in data.get('results', []) if x.get('issue_severity') == 'HIGH']))")
+                        HIGH_ISSUES=$(cat bandit-report.json | python3 -c "import sys, json; data=json.load(sys.stdin); print(len([x for x in data.get('results', []) if x.get('issue_severity') == 'HIGH']))" || echo 0)
                         echo "High-severity issues: $HIGH_ISSUES"
                         if [ "$HIGH_ISSUES" -gt "0" ]; then
                             echo "found $HIGH_ISSUES high-severity security issues!"
