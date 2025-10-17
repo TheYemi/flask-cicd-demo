@@ -48,12 +48,14 @@ pipeline {
                     . venv/bin/activate
 
                     echo "running Safety check..."
-                    safety check --json --output safety-report.json || true
-                    safety check || true
+                     # run safety and capture JSON output manually
+                    safety check --json > safety-report.json || true
                     
                     if [ -f safety-report.json ]; then
                         echo "safety check results:"
                         cat safety-report.json
+                    else
+                        echo "safety-report.json not created"
                     fi
                 '''
             }
