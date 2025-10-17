@@ -21,7 +21,6 @@ pipeline {
                 checkout scm
                 echo "code checked out successfully"
                 script {
-                    // to capture git commit info for tracking
                     env.GIT_COMMIT_MSG = sh(script: 'git log -1 --pretty=%B', returnStdout: true).trim()
                     env.GIT_AUTHOR = sh(script: 'git log -1 --pretty=%an', returnStdout: true).trim()
                 }
