@@ -29,12 +29,16 @@ pipeline {
         
         stage('Setup Python Environment') {
             steps {
-                echo "setting up Python virtual environment and installing dependencies..."
+                echo "resetting Python environment..."
                 sh '''
-                    if [ -d "venv" ]; then
-                        rm -rf venv
-                    fi
+                    echo "cleaning workspace..."
+                    
+                    rm -rf venv
+                    find . -type d -name "__pycache__" -exec rm -rf {} +
+                    find . -type f -name "*.pyc" -delete
 
+                    echo "setting up Python virtual environment and installing dependencies..."
+                
                     python3 -m venv venv
                     . venv/bin/activate
                     pip install --upgrade pip
