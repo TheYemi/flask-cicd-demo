@@ -48,35 +48,38 @@ pipeline {
                     . venv/bin/activate
 
                     echo "running Safety check..."
-                     # run safety and capture JSON output manually
-                    safety check --json > safety-report.json || true
                     
-                    if [ -f safety-report.json ]; then
-                        echo "safety check results:"
-                        cat safety-report.json
-                    else
-                        echo "safety-report.json not created"
+                    safety check --json > safety-report.json || true
+                    VULNS=$(grep -o '"vulnerability_id":' safety-report.json | wc -l)
+                    echo "Vulnerabilities found: $VULNS"
+
+                    if [ "$VULNS" -gt 0 ]; then
+                        echo "Dependency vulnerabilities detected!"
+                        echo "See safety-report.json for details."
+                        exit 1
                     fi
                 '''
             }
         }
         
-        stage('SAST - Static Application Security Testing') {
+        stage('SAST') {
             steps {
                 echo "running static security analysis with Bandit..."
                 sh '''
                     . venv/bin/activate
                     
                     echo "Running Bandit security scan..."
-                    bandit -r . -f json -o bandit-report.json || true
-                    bandit -r . -f txt || true
+                    bandit -r . -f json > bandit-report.json || true
                     
                     if [ -f bandit-report.json ]; then
-                        HIGH_ISSUES=$(cat bandit-report.json | python3 -c "import sys, json; data=json.load(sys.stdin); print(len([x for x in data.get('results', []) if x.get('issue_severity') == 'HIGH']))" 2>/dev/null || echo "0")
+                        HIGH_ISSUES=$(cat bandit-report.json | python3 -c "import sys, json; data=json.load(sys.stdin); print(len([x for x in data.get('results', []) if x.get('issue_severity') == 'HIGH']))")
+                        echo "High-severity issues: $HIGH_ISSUES"
                         if [ "$HIGH_ISSUES" -gt "0" ]; then
                             echo "found $HIGH_ISSUES high-severity security issues!"
                             echo "review bandit-report.json for details"
                         fi
+                    else
+                        echo "bandit-report.json not created"
                     fi
                 '''
             }
@@ -89,12 +92,12 @@ pipeline {
                     . venv/bin/activate
                     
                     echo "Running Pylint..."
-                    pylint app.py --exit-zero --output-format=json > pylint-report.json || true
-                    pylint app.py --exit-zero || true
-
-                    if [ -f pylint-report.json ]; then
-                        echo "code quality score:"
-                        python3 -c "import json; data=json.load(open('pylint-report.json')); print(f'Score: {data[0].get(\"score\", \"N/A\")}/10')" 2>/dev/null || echo "Score available in report"
+                    pylint app.py --exit-zero --output-format=json > pylint-report.json 
+                    SCORE=$(pylint app.py --score=y | grep "Your code has been rated" | awk '{print $7}' | cut -d'/' -f1)
+                    echo "Pylint score: $SCORE"
+                    if (( $(echo "$SCORE < 7" | bc -l) )); then
+                        echo "Code quality score below threshold (7/10)"
+                        exit 1
                     fi
                 '''
             }
