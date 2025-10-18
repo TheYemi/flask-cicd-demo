@@ -324,25 +324,22 @@ Configuration management will cover:
 
 **- API Endpoints**
 
-| Endpoint| Description                      | Method |
+| Endpoint | Method | Description                     |
+|-----------|---------|---------------------------------|
+| `/`       | GET     | Welcome message with visit count |
+| `/health` | GET     | Health check status              |
+| `/visits` | GET     | Recent visits and total count    |
+| `/info`   | GET     | Application metadata             |
 
-| ------  | -------------------------------  |   GET  |
 
-|    /    | Welcome message with visit count |   GET  |
-
-| /health | Health check status              |   GET  |
-
-| /visits | Recent visits and total count    |   GET  |
-
-| /info   | Application metadata             |   GET  |
  
 **- Troubleshooting**
 
  - Container won't start:
-    # Check container logs
+   (Check container logs)
    docker logs flask-app
 
-    # Check container status
+   (Check container status)
    docker ps -a | grep flask
 
  - Pipeline fails on security scans:
@@ -352,7 +349,8 @@ Configuration management will cover:
     - Check Trivy report for container vulnerabilities
  
  - Tests failing
-    # Run tests locally
+    (Run tests locally)
+
     source venv/bin/activate
     pytest -v
 
