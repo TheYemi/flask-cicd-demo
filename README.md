@@ -1,8 +1,8 @@
-Flask App CICD on AWS with Jenkins and Docker
+**Flask App CICD on AWS with Jenkins and Docker**
 
 A production-ready Flask web application demonstrating modern DevOps practices including CI/CD pipelines, containerization, infrastructure as code, and security best practices.
 
-Project Overview
+**Project Overview**
 This project showcases a complete DevOps workflow for a Flask application with:
 - Automated CI/CD Pipeline using Jenkins
 - Containerization with Docker and multi-stage builds
@@ -12,7 +12,7 @@ This project showcases a complete DevOps workflow for a Flask application with:
 - Reverse Proxy setup with Nginx
 - Code Quality checks and test coverage enforcement
 
-Tools used
+**Tools used**
 - Python 3.11, Flask 3.0.0
 - Jenkins
 - Docker, Docker Compose
@@ -23,13 +23,13 @@ Tools used
 - Nginx (reverse proxy)
 - Docker Hub
 
-Application Features
+**Application Features**
 - Welcome Endpoint (/) - Returns app status and visit count
 - Health Check (/health) - Container health monitoring
 - Visit Tracking (/visits) - Tracks and displays recent visits
 - App Info (/info) - Application metadata and version 
 
-CI/CD Pipeline Features
+**CI/CD Pipeline Features**
 - Automated code checkout and environment setup
 - Dependency vulnerability scanning (Safety)
 - Static Application Security Testing/SAST (Bandit)
@@ -41,7 +41,7 @@ CI/CD Pipeline Features
 - Zero-downtime deployment
 - Comprehensive security compliance reporting
 
-Security Features
+**Security Features**
 - Non-root user execution in containers
 - Read-only filesystem
 - Dropped capabilities (principle of least privilege)
@@ -50,15 +50,15 @@ Security Features
 - Automated vulnerability scanning at multiple stages
 - Security scan thresholds that fail builds when exceeded
 
-Getting Started
+**Getting Started**
 
-Prereq
+**Prereq**
 - Python 3.11+
 - Docker and Docker Compose
 - Jenkins
 - Git
 
-Installation
+**Installation**
 
 1. Clone the repository:
     git clone https://gitlab.com/olasehindeo3/flask-cicd-demo
@@ -77,35 +77,35 @@ Installation
    (Application: http://localhost:80)
    (Direct Flask app: http://localhost:5000)
 
-- Jenkins Setup
+**- Jenkins Setup**
 
 This project includes a pre-configured Jenkins Docker setup with all required tools.
 
-*Navigate to jenkins directory
+_Navigate to jenkins directory_
 cd jenkins
 
-*Start Jenkins
+_Start Jenkins_
 docker-compose up -d
 
-*Get admin password
+_Get admin password_
 docker exec jenkins-cicd cat /var/jenkins_home/secrets/initialAdminPassword
 
-*Access at http://localhost:8080
+_Access at http://localhost:8080_
 
-*For detailed Jenkins setup instructions, see [jenkins/README.md](jenkins/README.md)
+_For detailed Jenkins setup instructions, see [jenkins/README.md](jenkins/README.md)_
 
-Included Tools
+**Included Tools**
 - Python 3, Docker, Git
 - Trivy (security scanning)
 - Terraform (infrastructure)
 - Ansible (configuration)
 - AWS CLI
 
-*Python security tools (Safety, Bandit, Pylint, pytest, coverage) are installed automatically in the pipeline.
+_Python security tools (Safety, Bandit, Pylint, pytest, coverage) are installed automatically in the pipeline._
 
-- Jenkins Pipeline Setup
+**- Jenkins Pipeline Setup**
 
-*Set up Credentials (DockerHub and Git)
+_Set up Credentials (DockerHub and Git)_
 
     Go to Jenkins → Manage Jenkins → Credentials
     Add new credentials:
@@ -120,14 +120,14 @@ Included Tools
         Username: Your gitlab username
         Password: Your gitlab token/password
 
-*Create Jenkins Pipeline
+_Create Jenkins Pipeline_
 
 1. Create a new Pipeline job
 2. Configure SCM to point to your Git repository
 3. Set Pipeline script from SCM
 4. Point to Jenkinsfile in repository
 
-*Environment Variables
+_Environment Variables_
 
 The pipeline uses these environment variables (configured in Jenkinsfile):
 
@@ -139,7 +139,7 @@ The pipeline uses these environment variables (configured in Jenkinsfile):
  - TRIVY_VERSION: Trivy version
  - SAFETY_CHECK: Conduct safety check
 
-- Pipeline Stages
+**- Pipeline Stages**
 The Jenkins pipeline includes the following stages:
 
 1. Checkout - Clone the repository
@@ -156,16 +156,16 @@ The Jenkins pipeline includes the following stages:
 12. Verify Deployment - Run health checks and verify endpoints
 13. Security Compliance Report - Generate comprehensive security report
 
-- Docker Configuration
+**- Docker Configuration**
 
-*Multi-Stage Build
+_Multi-Stage Build_
 
 The Dockerfile uses a multi-stage build process:
 
 1. Builder stage: Installs dependencies with build tools
 2. Runtime stage: Copies only necessary files for minimal image size
 
-*Security Hardening
+_Security Hardening_
 
 1. Runs as non-root user (appuser)
 2. Read-only root filesystem
@@ -174,15 +174,15 @@ The Dockerfile uses a multi-stage build process:
 5. Health checks configured
 6. OCI image labels for metadata
 
-*Docker Compose Stack
+_Docker Compose Stack_
 
 1. Flask App: Main application container
 2. Nginx: Reverse proxy for production-like setup
 
-- Project Structure
+**- Project Structure**
 
 Flask-CICD-Demo/
-├── .idea/                        # IDE configuration
+├── .idea/                        
 │   ├── .gitignore
 │   ├── Flask-CICD-Demo.iml
 │   ├── inspectionProfiles/
@@ -190,80 +190,80 @@ Flask-CICD-Demo/
 │   ├── modules.xml
 │   └── vcs.xml
 │
-├── jenkins/                      # Jenkins CI/CD server setup
-│   ├── Dockerfile                # Custom Jenkins image with tools
-│   ├── docker-compose.yml        # Jenkins container configuration
-│   ├── plugins.txt               # Jenkins plugins list
-│   └── README.md                 # Jenkins setup instructions
+├── jenkins/                      
+│   ├── Dockerfile                
+│   ├── docker-compose.yml        
+│   ├── plugins.txt               
+│   └── README.md                 
 │
-├── terraform/                    # Infrastructure as Code
-│   ├── main.tf                   # Main infrastructure resources
-│   ├── variables.tf              # Input variables
-│   ├── outputs.tf                # Output values (IPs, DNS)
-│   ├── provider.tf               # AWS provider configuration
-│   ├── backend.tf                # S3 backend for state management
-│   ├── vpc.tf                    # VPC and networking resources
-│   ├── security_groups.tf        # Security group rules
-│   ├── ec2.tf                    # EC2 instance configuration
-│   ├── iam.tf                    # IAM roles and policies
-│   ├── terraform.tfvars.example  # Example variable values
-│   └── README.md                 # Terraform usage guide
+├── terraform/                    
+│   ├── main.tf                   
+│   ├── variables.tf              
+│   ├── outputs.tf                
+│   ├── provider.tf               
+│   ├── backend.tf                
+│   ├── vpc.tf                    
+│   ├── security_groups.tf        
+│   ├── ec2.tf                    
+│   ├── iam.tf                    
+│   ├── terraform.tfvars.example  
+│   └── README.md                 
 │
-├── ansible/                      # Configuration Management
+├── ansible/                      
 │   ├── inventory/
-│   │   ├── hosts.yml             # Inventory file (AWS server IPs)
+│   │   ├── hosts.yml             
 │   │   └── group_vars/
-│   │       └── app_servers.yml   # App server variables
+│   │       └── app_servers.yml   
 │   ├── roles/
-│   │   ├── common/               # Common system setup
+│   │   ├── common/               
 │   │   │   ├── tasks/
 │   │   │   │   └── main.yml
 │   │   │   ├── handlers/
 │   │   │   │   └── main.yml
 │   │   │   └── templates/
-│   │   ├── docker/               # Docker installation
+│   │   ├── docker/               
 │   │   │   ├── tasks/
 │   │   │   │   └── main.yml
 │   │   │   └── handlers/
 │   │   │       └── main.yml
-│   │   ├── security/             # Security hardening
+│   │   ├── security/             
 │   │   │   ├── tasks/
 │   │   │   │   └── main.yml
 │   │   │   └── templates/
-│   │   └── flask_app/            # Flask app deployment
+│   │   └── flask_app/            
 │   │       ├── tasks/
 │   │       │   └── main.yml
 │   │       └── templates/
 │   │           └── docker-compose.yml.j2
 │   ├── playbooks/
-│   │   ├── site.yml              # Main playbook
-│   │   ├── app_server.yml        # App server configuration
-│   │   └── deploy.yml            # Application deployment
-│   ├── ansible.cfg               # Ansible configuration
-│   └── README.md                 # Ansible usage guide
+│   │   ├── site.yml              
+│   │   ├── app_server.yml        
+│   │   └── deploy.yml            
+│   ├── ansible.cfg               
+│   └── README.md                 
 │
-├── app.py                        # Main Flask application
-├── config.py                     # Configuration settings
-├── requirements.txt              # Python dependencies
-├── test_app.py                   # Test suite
+├── app.py                        
+├── config.py                     
+├── requirements.txt              
+├── test_app.py                   
 │
-├── Dockerfile                    # Multi-stage Docker build (Flask app)
-├── docker-compose.yml            # Multi-container setup (Flask + Nginx)
-├── nginx.conf                    # Nginx reverse proxy config
+├── Dockerfile                    
+├── docker-compose.yml            
+├── nginx.conf                    
 │
-├── Jenkinsfile                   # CI/CD pipeline definition
-├── .gitignore                    # Git ignore rules
-└── README.md                     # Project documentation
+├── Jenkinsfile                   
+├── .gitignore                    
+└── README.md                     
 
-- Security Best Practices
+**- Security Best Practices**
 
-*Application Level
+_Application Level_
 
 1. Environment-based configuration
 2. No hardcoded secrets
 3. Input validation on all endpoints
 
-*Container Level
+_Container Level_
 
 1. Non-root user execution
 2. Read-only filesystem where possible
@@ -271,7 +271,7 @@ Flask-CICD-Demo/
 4. Security options enabled
 5. Minimal base images
 
-*Pipeline Level
+_Pipeline Level_
 
 1. Dependency vulnerability scanning
 2. Static code analysis
@@ -279,7 +279,7 @@ Flask-CICD-Demo/
 4. Automated security reporting
 5. Build fails on critical vulnerabilities
 
-- Testing
+**- Testing**
 The project includes comprehensive tests covering:
 
 `- Home endpoint functionality
@@ -287,7 +287,7 @@ The project includes comprehensive tests covering:
 `- Info endpoint
 `- Visit tracking functionality
 
-*Coverage Requirements:
+_Coverage Requirements:_
 
  - Minimum 80% code coverage enforced in pipeline
  - HTML coverage reports generated
@@ -295,7 +295,7 @@ The project includes comprehensive tests covering:
 
 - Infrastructure & Configuration Management
 
-*Terraform
+_Terraform_
 
 Infrastructure provisioning will include:
 
@@ -304,7 +304,7 @@ Infrastructure provisioning will include:
  - S3 bucket for state management
  - IAM roles and policies
 
-*Ansible
+_Ansible_
 
 Configuration management will cover:
 
@@ -313,21 +313,21 @@ Configuration management will cover:
  - Security hardening
  - Application deployment automation
 
-- Monitoring & Logging
+**- Monitoring & Logging**
 
  - Container health checks every 30 seconds
  - Application logs accessible via docker logs
  - Build artifacts archived in Jenkins
  - Security scan reports preserved
 
-- API Endpoints
+**- API Endpoints**
    Endpoint   Method   Description
  - /          GET      Welcome message with visit count
  - /health    GET      Health check status
  - /visits    GET      Recent visits and total count
  - /info      GET      Application metadata
 
-- Troubleshooting
+**- Troubleshooting**
 
 Common Issues
 
@@ -349,7 +349,7 @@ Common Issues
     source venv/bin/activate
     pytest -v
 
-- License
+**- License**
 
 This project is licensed under the MIT License.
 
