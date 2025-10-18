@@ -323,16 +323,20 @@ Configuration management will cover:
  - Security scan reports preserved
 
 **- API Endpoints**
+
 | Endpoint| Description                      | Method |
+
 | ------  | -------------------------------  |   GET  |
+
 |    /    | Welcome message with visit count |   GET  |
+
 | /health | Health check status              |   GET  |
+
 | /visits | Recent visits and total count    |   GET  |
+
 | /info   | Application metadata             |   GET  |
  
 **- Troubleshooting**
-
-Common Issues
 
  - Container won't start:
     # Check container logs
