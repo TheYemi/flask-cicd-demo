@@ -180,9 +180,9 @@ _Docker Compose Stack_
 2. Nginx: Reverse proxy for production-like setup
 
 **- Project Structure**
-
+```
 Flask-CICD-Demo/
-├── .idea/                        
+├── .idea/                        # IDE configuration
 │   ├── .gitignore
 │   ├── Flask-CICD-Demo.iml
 │   ├── inspectionProfiles/
@@ -190,70 +190,71 @@ Flask-CICD-Demo/
 │   ├── modules.xml
 │   └── vcs.xml
 │
-├── jenkins/                      
-│   ├── Dockerfile                
-│   ├── docker-compose.yml        
-│   ├── plugins.txt               
-│   └── README.md                 
+├── jenkins/                      # Jenkins CI/CD server setup
+│   ├── Dockerfile                # Custom Jenkins image with tools
+│   ├── docker-compose.yml        # Jenkins container configuration
+│   ├── plugins.txt               # Jenkins plugins list
+│   └── README.md                 # Jenkins setup instructions
 │
-├── terraform/                    
-│   ├── main.tf                   
-│   ├── variables.tf              
-│   ├── outputs.tf                
-│   ├── provider.tf               
-│   ├── backend.tf                
-│   ├── vpc.tf                    
-│   ├── security_groups.tf        
-│   ├── ec2.tf                    
-│   ├── iam.tf                    
-│   ├── terraform.tfvars.example  
-│   └── README.md                 
+├── terraform/                    # Infrastructure as Code
+│   ├── main.tf                   # Main infrastructure resources
+│   ├── variables.tf              # Input variables
+│   ├── outputs.tf                # Output values (IPs, DNS)
+│   ├── provider.tf               # AWS provider configuration
+│   ├── backend.tf                # S3 backend for state management
+│   ├── vpc.tf                    # VPC and networking resources
+│   ├── security_groups.tf        # Security group rules
+│   ├── ec2.tf                    # EC2 instance configuration
+│   ├── iam.tf                    # IAM roles and policies
+│   ├── terraform.tfvars.example  # Example variable values
+│   └── README.md                 # Terraform usage guide
 │
-├── ansible/                      
+├── ansible/                      # Configuration Management
 │   ├── inventory/
-│   │   ├── hosts.yml             
+│   │   ├── hosts.yml             # Inventory file (AWS server IPs)
 │   │   └── group_vars/
-│   │       └── app_servers.yml   
+│   │       └── app_servers.yml   # App server variables
 │   ├── roles/
-│   │   ├── common/               
+│   │   ├── common/               # Common system setup
 │   │   │   ├── tasks/
 │   │   │   │   └── main.yml
 │   │   │   ├── handlers/
 │   │   │   │   └── main.yml
 │   │   │   └── templates/
-│   │   ├── docker/               
+│   │   ├── docker/               # Docker installation
 │   │   │   ├── tasks/
 │   │   │   │   └── main.yml
 │   │   │   └── handlers/
 │   │   │       └── main.yml
-│   │   ├── security/             
+│   │   ├── security/             # Security hardening
 │   │   │   ├── tasks/
 │   │   │   │   └── main.yml
 │   │   │   └── templates/
-│   │   └── flask_app/            
+│   │   └── flask_app/            # Flask app deployment
 │   │       ├── tasks/
 │   │       │   └── main.yml
 │   │       └── templates/
 │   │           └── docker-compose.yml.j2
 │   ├── playbooks/
-│   │   ├── site.yml              
-│   │   ├── app_server.yml        
-│   │   └── deploy.yml            
-│   ├── ansible.cfg               
-│   └── README.md                 
+│   │   ├── site.yml              # Main playbook
+│   │   ├── app_server.yml        # App server configuration
+│   │   └── deploy.yml            # Application deployment
+│   ├── ansible.cfg               # Ansible configuration
+│   └── README.md                 # Ansible usage guide
 │
-├── app.py                        
-├── config.py                     
-├── requirements.txt              
-├── test_app.py                   
+├── app.py                        # Main Flask application
+├── config.py                     # Configuration settings
+├── requirements.txt              # Python dependencies
+├── test_app.py                   # Test suite
 │
-├── Dockerfile                    
-├── docker-compose.yml            
-├── nginx.conf                    
+├── Dockerfile                    # Multi-stage Docker build (Flask app)
+├── docker-compose.yml            # Multi-container setup (Flask + Nginx)
+├── nginx.conf                    # Nginx reverse proxy config
 │
-├── Jenkinsfile                   
-├── .gitignore                    
-└── README.md                     
+├── Jenkinsfile                   # CI/CD pipeline definition
+├── .gitignore                    # Git ignore rules
+└── README.md                     # Project documentation
+```
 
 **- Security Best Practices**
 
@@ -280,6 +281,7 @@ _Pipeline Level_
 5. Build fails on critical vulnerabilities
 
 **- Testing**
+
 The project includes comprehensive tests covering:
 
 `- Home endpoint functionality
@@ -321,6 +323,7 @@ Configuration management will cover:
  - Security scan reports preserved
 
 **- API Endpoints**
+
    Endpoint   Method   Description
  - /          GET      Welcome message with visit count
  - /health    GET      Health check status
