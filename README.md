@@ -336,11 +336,12 @@ Configuration management will cover:
 **- Troubleshooting**
 
  - Container won't start:
-   (Check container logs)
-   docker logs flask-app
 
-   (Check container status)
-   docker ps -a | grep flask
+    (Check container logs)
+    docker logs flask-app
+
+    (Check container status)
+    docker ps -a | grep flask
 
  - Pipeline fails on security scans:
     - Review the generated reports in Jenkins artifacts
@@ -349,8 +350,8 @@ Configuration management will cover:
     - Check Trivy report for container vulnerabilities
  
  - Tests failing
-    (Run tests locally)
 
+    (Run tests locally)
     source venv/bin/activate
     pytest -v
 
